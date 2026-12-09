@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوصلة دهب | Bosla Dahab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --accent: #e09f3e;
+      --sea: #1b9aaa;
+      --bg: #f6f9fb;
+      --card: #ffffff;
+      --text: #1d2d35;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--sea));
+      color: #fff;
+      padding: 28px 20px 36px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 24px rgba(15, 76, 92, 0.18);
+      text-align: center;
+    }
+    header h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.5px; }
+    header p { font-size: 0.95rem; opacity: 0.9; margin-top: 4px; }
+    .search-box {
+      max-width: 560px;
+      margin: -22px auto 20px;
+      padding: 0 16px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      font-size: 1rem;
+      outline: none;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .cat-btn {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      transition: all 0.2s ease;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      background: #fffdf9;
+    }
+    .cat-btn .icon { font-size: 1.9rem; display: block; margin-bottom: 6px; }
+    .cat-btn span { font-weight: 700; font-size: 0.92rem; color: var(--primary); }
+    .section-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-top {
+      padding: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e6f4f6;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+    .meta { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding: 12px 18px 18px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-map { background: #eef2f6; color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧭 بوصلة دهب | Bosla Dahab</h1>
+  <p>دليلك الشامل للفنادق، الكامبات، الغوص، الرحلات، وأجمل قعدات البحر</p>
+</header>
+
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="ابحث عن فندق، كامب، بلو هول، مطعم ع البحر..." oninput="renderItems()">
+</div>
+
+<div class="container">
+  <div class="categories" id="categoryBar">
+    <div class="cat-btn active" onclick="selectCategory('all', this)"><span class="icon">✨</span><span>الكل</span></div>
+    <div class="cat-btn" onclick="selectCategory('hotels', this)"><span class="icon">🏨</span><span>فنادق</span></div>
+    <div class="cat-btn" onclick="selectCategory('camps', this)"><span class="icon">⛺</span><span>كامبات</span></div>
+    <div class="cat-btn" onclick="selectCategory('trips', this)"><span class="icon">🚙</span><span>رحلات</span></div>
+    <div class="cat-btn" onclick="selectCategory('diving', this)"><span class="icon">🤿</span><span>غوص</span></div>
+    <div class="cat-btn" onclick="selectCategory('dining', this)"><span class="icon">🌊</span><span>مطاعم وكافيهات</span></div>
+    <div class="cat-btn" onclick="selectCategory('market', this)"><span class="icon">🛒</span><span>سوبر ماركت</span></div>
+  </div>
+
+  <div class="section-title" id="listTitle">كل الأماكن والخدمات في دهب</div>
+  <div class="grid" id="itemsGrid"></div>
+</div>
+
+<script>
+  // البيانات المبدئية (هنربطها بقاعدة بيانات Google Cloud / Firestore في الخطوة الجاية)
+  const places = [
+    {
+      name: "Seven Heaven Hotel & Diving Center",
+      category: "hotels",
+      catLabel: "🏨 فنادق",
+      area: "المسبط - وسط دهب",
+      desc: "إقامة مريحة في قلب المسبط مع حمام سباحة ومركز غوص متكامل.",
+      price: "يبدأ من 900 ج / الليلة",
+      whatsapp: "201015689613",
+      map: "https://maps.google.com/?q=Seven+Heaven+Hotel+Dahab"
+    },
+    {
+      name: "كامب بدوي لاجونا (Bedouin Camp)",
+      category: "camps",
+      catLabel: "⛺ كامبات",
+      area: "اللاجونا",
+      desc: "أكواخ خشبية مباشرة على الرمل مع قعدة سمر بدوية بالليل.",
+      price: "يبدأ من 550 ج / الليلة",
+      whatsapp: "201000000000",
+      map: "https://maps.google.com/?q=Laguna+Dahab"
+    },
+    {
+      name: "رحلة البلو هول وأبو جالوم (Blue Hole)",
+      category: "trips",
+      catLabel: "🚙 رحلات",
+      area: "البلو هول - محمية أبو جالوم",
+      desc: "يوم كامل شامل الانتقالات جيب، سنوركلينج، ومركب سريع لأبو جالوم والبلو لاجون.",
+      price: "450 ج / الفرد",
+      whatsapp: "201000000000",
+      map: "https://maps.google.com/?q=Blue+Hole+Dahab"
+    },
+    {
+      name: "تجربة غوص (Intro Dive)",
+      category: "diving",
+      catLabel: "🤿 غوص",
+      area: "اللايت هاوس / المسبط",
+      desc: "غطسة استكشافية مع مدرب معتمد شاملة المعدات والتصوير تحت الماء.",
+      price: "1100 ج / الغطسة",
+      whatsapp: "201015689613",
+      map: "https://maps.google.com/?q=Lighthouse+Dahab"
+    },
+    {
+      name: "قعدة وكافيه ع البحر (Seafront Lounge)",
+      category: "dining",
+      catLabel: "🌊 مطاعم وكافيهات",
+      area: "الممشى السياحي - المسبط",
+      desc: "مأكولات بحرية طازجة وعصائر فريش بإطلالة مباشرة على البحر.",
+      price: "متوسط 250 ج",
+      whatsapp: "201000000000",
+      map: "https://maps.google.com/?q=El+Masbat+Dahab"
+    },
+    {
+      name: "سوبر ماركت دهب المركزي",
+      category: "market",
+      catLabel: "🛒 سوبر ماركت",
+      area: "المسبط / العصلة",
+      desc: "جميع مستلزمات الإقامة، مياه، سناكس، وأدوات شاطئ بأسعار مناسبة.",
+      price: "توصيل متاح",
+      whatsapp: "201000000000",
+      map: "https://maps.google.com/?q=Dahab+Market"
+    }
+  ];
+
+  let currentCat = 'all';
+
+  function selectCategory(cat, el) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    renderItems();
+  }
+
+  function renderItems() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const grid = document.getElementById('itemsGrid');
+    const filtered = places.filter(item => {
+      const matchCat = currentCat === 'all' || item.category === currentCat;
+      const matchText = item.name.toLowerCase().includes(q) || item.area.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+
+    grid.innerHTML = filtered.map(item => `
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">${item.catLabel} • ${item.area}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="meta">💰 ${item.price}</div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-wa" target="_blank" href="https://wa.me/${item.whatsapp}?text=${encodeURIComponent('أهلاً، جاي لكم من تطبيق بوصلة دهب بخصوص: ' + item.name)}">واتساب</a>
+          <a class="btn btn-map" target="_blank" href="${item.map}">الموقع 📍</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderItems();
+</script>
+</body>
+</html>
